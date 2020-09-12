@@ -2,6 +2,7 @@ YTP++ v2.0 and above support plugins, which are in the form of *.bat files. Plug
 
 ## Getting started
 Plugins must always define the variables beforehand, especially since there are more than 9 variables rendering the calling of %10 and above useless. The usual way to start off a plugin batch file would be as follows:
+
 	@ECHO OFF
 	SET VIDEO=%1
 	SET WIDTH=%2
@@ -19,6 +20,7 @@ Plugins must always define the variables beforehand, especially since there are 
 As you can see, every variable is set as what it is supposed to be defined as by YTP++. The batch is required to SHIFT the 10th and 11th variable in order to save the variable, however. You are not required to use every variable but they are all provided to give more functionality to plugins.
 
 A good mannerism to be used in making plugins is to avoid the execution of them outside of YTP++. This can be done with the following statement:
+
 	IF "%MUSIC%"=="" (
 		EHCO This is a YTP++ plugin, it may not be executed outside of the application.
 		PAUSE
