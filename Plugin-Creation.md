@@ -69,11 +69,11 @@ An example plugin is provided with version 2 and above of the software, however 
 
 	::Get random SFX
 	PUSHD %SOUNDS%
-	FOR /F "Delims=" %%A IN ('powershell -Nop -C "(Get-ChildItem * -R -File -Incl *.mp3|Get-Random).FullName"') DO SET SFX="%%A"
+	FOR /F "Delims=" %%A IN ('powershell -Nop -C "(Get-ChildItem * -R -File -Incl *.mp3|Get-Random).FullName"') DO SET SFX=%%A
 	POPD
 
 	::Execute FFMPEG
-	%FFMPEG% -i %TEMP%temp.mp4 -i %SFX% -c:v copy -filter_complex "[1:a]apad[A];[0:a][A]amerge[out]" -ar 44100 -ac 2 -map 0:v -map [out] -y %VIDEO%
+	%FFMPEG% -i "%TEMP%temp.mp4" -i "%SFX%" -c:v copy -filter_complex "[1:a]apad[A];[0:a][A]amerge[out]" -ar 44100 -ac 2 -map 0:v -map [out] -y "%VIDEO%"
 
 	IF EXIST %TEMP%temp.mp4 DEL /F %TEMP%temp.mp4
 This example plugin will grab a random sound effect and merge it with the video's audio, similar to the "Random Sound > Keep OG Sound" effect.
